@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I C Tours — Winter Specials 2026–2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b1f3a;
+    --deep:#08152a;
+    --ice:#9fd4ff;
+    --gold:#e8b64c;
+    --card:#ffffff;
+    --text:#22304a;
+    --muted:#5b6b85;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#eef4fa;color:var(--text)}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg,#0b1f3a 0%,#123a63 55%,#1b5e8f 100%);
+    color:#fff;
+    padding:64px 24px 96px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 15% 25%, rgba(159,212,255,.18) 0 2px, transparent 3px),
+      radial-gradient(circle at 70% 15%, rgba(255,255,255,.15) 0 2px, transparent 3px),
+      radial-gradient(circle at 85% 60%, rgba(159,212,255,.15) 0 2px, transparent 3px),
+      radial-gradient(circle at 30% 75%, rgba(255,255,255,.12) 0 2px, transparent 3px),
+      radial-gradient(circle at 55% 45%, rgba(255,255,255,.1) 0 1.5px, transparent 2.5px);
+    background-size:220px 220px;
+  }
+  .aurora{
+    position:absolute;inset:0;
+    background:linear-gradient(100deg, transparent 20%, rgba(64,224,168,.16) 40%, rgba(120,110,255,.14) 60%, transparent 80%);
+    filter:blur(30px);
+  }
+  .hero > *{position:relative}
+  .brand{font-size:.85rem;letter-spacing:.35em;text-transform:uppercase;color:var(--ice);font-weight:600}
+  .tagline{font-size:.75rem;letter-spacing:.2em;color:rgba(255,255,255,.7);margin-top:6px;text-transform:uppercase}
+  .hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.4rem,6vw,4.2rem);
+    font-weight:800;
+    margin:22px 0 10px;
+    line-height:1.1;
+  }
+  .hero h1 span{color:var(--gold)}
+  .hero p.sub{max-width:560px;margin:0 auto;color:rgba(255,255,255,.85);font-size:1.05rem}
+  .hero .cta{
+    display:inline-block;margin-top:28px;
+    background:var(--gold);color:var(--deep);
+    font-weight:700;padding:14px 36px;border-radius:999px;
+    text-decoration:none;font-size:1rem;
+    box-shadow:0 8px 24px rgba(232,182,76,.35);
+    transition:transform .2s;
+  }
+  .hero .cta:hover{transform:translateY(-2px)}
+
+  /* TOURS */
+  .wrap{max-width:1100px;margin:-56px auto 0;padding:0 24px 24px;position:relative}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+  .card{
+    background:var(--card);border-radius:18px;
+    box-shadow:0 10px 30px rgba(11,31,58,.10);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(11,31,58,.16)}
+  .card-top{padding:22px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .badge{
+    font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    background:#e7f2fd;color:#1b5e8f;padding:6px 12px;border-radius:999px;white-space:nowrap;
+  }
+  .badge.warm{background:#fdf1dc;color:#a06a10}
+  .card h2{
+    font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--navy);
+    padding:14px 24px 8px;line-height:1.3;
+  }
+  .card .route{padding:0 24px;color:var(--muted);font-size:.92rem;line-height:1.6;flex:1}
+  .card .meta{padding:10px 24px 0;font-size:.85rem;color:var(--muted)}
+  .card .meta strong{color:var(--navy)}
+  .price-row{
+    margin-top:18px;padding:16px 24px;border-top:1px solid #edf2f8;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .price-row .from{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .price-row .price{font-size:1.45rem;font-weight:700;color:var(--navy)}
+  .price-row .pp{font-size:.75rem;color:var(--muted)}
+  .price-row .call{font-size:1.05rem;font-weight:700;color:#1b5e8f}
+  .emoji{font-size:1.6rem}
+
+  /* CALL SECTION */
+  .call-strip{
+    max-width:1100px;margin:8px auto 0;padding:0 24px;
+  }
+  .call-strip .inner{
+    background:linear-gradient(120deg,#123a63,#1b5e8f);
+    border-radius:18px;color:#fff;padding:28px 32px;
+    display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;
+  }
+  .call-strip h3{font-family:'Playfair Display',serif;font-size:1.4rem}
+  .call-strip p{color:rgba(255,255,255,.85);font-size:.95rem;margin-top:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:8px 16px;border-radius:999px;font-size:.85rem;font-weight:600}
+
+  /* FOOTER */
+  footer{
+    margin-top:48px;background:var(--deep);color:#c9d6e8;
+    padding:44px 24px;text-align:center;
+  }
+  footer .fbrand{font-weight:700;letter-spacing:.3em;color:#fff;font-size:1.05rem;text-transform:uppercase}
+  footer .since{color:var(--gold);font-size:.8rem;letter-spacing:.15em;margin-top:6px;text-transform:uppercase}
+  footer .contact{margin-top:18px;font-size:.95rem;line-height:1.9}
+  footer a{color:var(--ice);text-decoration:none;font-weight:600}
+  .whats{
+    display:inline-block;margin-top:18px;background:#25d366;color:#0b1f3a;
+    font-weight:700;padding:12px 28px;border-radius:999px;text-decoration:none;
+  }
+  .note{margin-top:20px;font-size:.78rem;color:#7d8ca6}
+
+  @media (max-width:640px){
+    .hero{padding:48px 18px 84px}
+    .price-row .price{font-size:1.25rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="aurora"></div>
+  <div class="brand">I C Tours</div>
+  <div class="tagline">Quality Tours Since 1994</div>
+  <h1>Winter Specials <span>2026–2027</span></h1>
+  <p class="sub">Igloos under the Northern Lights, Scandinavian fjords, Japan in bloom, and beyond — handpicked escapes at special rates.</p>
+  <a class="cta" href="tel:+13472209745">Call 347-220-9745 to Book</a>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <article class="card">
+      <div class="card-top"><span class="emoji">🌌</span><span class="badge">Oct – Mar</span></div>
+      <h2>Igloo &amp; Northern Lights</h2>
+      <p class="route">7 days / 6 nights — 2N Copenhagen · 1N Hella · 3N Reykjavík</p>
+      <p class="meta"><strong>Min 4 people</strong> · twin-share</p>
+      <div class="price-row">
+        <span class="from">From</span>
+        <span><span class="price">EUR 2,220</span> <span class="pp">/ person</span></span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="emoji">🛷</span><span class="badge">Oct – Mar</span></div>
+      <h2>Finland Ice Hotel, Igloo &amp; Snowmobile Adventures</h2>
+      <p class="route">14 days / 13 nights — 2N Helsinki · 1N Saariselkä (Igloo) · 2N Rovaniemi · 1N Kiruna · 2N Tromsø · 2N Bergen · 1N Flåm · 2N Oslo</p>
+      <p class="meta"><strong>Twin-share</strong></p>
+      <div class="price-row">
+        <span class="from">From</span>
+        <span><span class="price">EUR 4,949</span> <span class="pp">/ person</span></span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="emoji">⛴️</span><span class="badge">Jan – Dec</span></div>
+      <h2>Scandinavian Cities, Fjord &amp; Cruise Tour</h2>
+      <p class="route">2N Helsinki · 1N Silja Overnight Cruise · 1N Stockholm · 2N Oslo · 2N Bergen · 2N Copenhagen</p>
+      <p class="meta"><strong>Twin-share</strong></p>
+      <div class="price-row">
+        <span class="from">From</span>
+        <span><span class="price">EUR 3,199</span> <span class="pp">/ person</span></span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="emoji">🗾</span><span class="badge warm">Departs 12 Nov 2026</span></div>
+      <h2>Beauty of Japan</h2>
+      <p class="route">9 days / 8 nights — Osaka · Nagoya · Tokyo</p>
+      <p class="meta"><strong>Group departure</strong> · twin-share</p>
+      <div class="price-row">
+        <span class="from">From</span>
+        <span><span class="price">US$ 2,399</span> <span class="pp">/ person</span></span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="emoji">🦘</span><span class="badge warm">Departs 16 Nov 2026</span></div>
+      <h2>Australia &amp; New Zealand</h2>
+      <p class="route">17 days / 16 nights — Australia 9N · New Zealand 7N</p>
+      <p class="meta"><strong>Group departure</strong> · twin-share</p>
+      <div class="price-row">
+        <span class="from">From</span>
+        <span><span class="price">AUD 6,999</span> <span class="pp">/ person</span></span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="emoji">🚂</span><span class="badge">Now – Oct</span></div>
+      <h2>Canadian Rockies &amp; Rocky Mountaineer</h2>
+      <p class="route">8 days / 7 nights — Vancouver · Kamloops · Jasper · Lake Louise · Banff · depart Calgary. Includes the Rocky Mountaineer train.</p>
+      <p class="meta"><strong>Special rates</strong></p>
+      <div class="price-row">
+        <span class="from">Rates</span>
+        <span class="call">Call for special rates</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="emoji">🌉</span><span class="badge">USA</span></div>
+      <h2>USA West Coast Tour</h2>
+      <p class="route">3N Las Vegas · 1N San Diego · 3N Los Angeles · 2N San Francisco</p>
+      <p class="meta"><strong>Special rates</strong></p>
+      <div class="price-row">
+        <span class="from">Rates</span>
+        <span class="call">Call for special rates</span>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<section class="call-strip">
+  <div class="inner">
+    <div>
+      <h3>More Destinations — Just a Call Away</h3>
+      <p>Ask us about these tours and custom itineraries.</p>
+    </div>
+    <div class="chips">
+      <span class="chip">🗽 USA East Coast</span>
+      <span class="chip">🌺 Hawaii Tours</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fbrand">I C Tours</div>
+  <div class="since">Quality Tours Since 1994</div>
+  <p class="contact">
+    45 West 34 Street, Suite 1005, New York, NY 10001<br>
+    T: <a href="tel:+13472209745">347-220-9745</a> · F: 646-304-2982<br>
+    Email: <a href="mailto:ictours@earthlink.net">ictours@earthlink.net</a>
+  </p>
+  <a class="whats" href="https://wa.me/13472209745">💬 WhatsApp Hari — 347-220-9745</a>
+  <p class="note">All prices per person on twin-share basis. Subject to availability.</p>
+</footer>
+
+</body>
+</html>
